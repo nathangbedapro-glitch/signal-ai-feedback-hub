@@ -1,9 +1,11 @@
+<p align="center">
+  <img src="docs/assets/signal-cover.jpg" alt="Signal: a feedback review interface shown on a laptop and three phones, with the tagline: AI proposes, the human decides." width="100%">
+</p>
+
 # Signal — AI-assisted feedback review (experimental MVP)
 
 > **Experimental portfolio project. Not a commercial product, not in production.**
 > Signal was built as part of my upskilling in AI Product Building. It is demonstrated on a fictional product ("Slotly") with fictitious data.
-
-<!-- Screenshots to add: docs/screenshots/desktop.png, docs/screenshots/mobile.png -->
 
 ## Project overview
 
@@ -23,15 +25,16 @@ Product teams receive unstructured feedback faster than they can read it. Fully 
 - Persistence of review decisions, with a re-read from the database after each save
 - Interface in French
 
+![Desktop interface of Signal: a filterable feedback list, the original feedback, the read-only AI analysis and the human decision panel.](docs/assets/signal-desktop.jpg)
+
+The review flow was also checked on an iPhone during the demonstration; this was not an exhaustive mobile test campaign.
+
+![Mobile interface of Signal on three phones: feedback list, human decision form and an item with an error status.](docs/assets/signal-mobile.jpg)
+
 ## System architecture
 
-```
-Raw feedback ──► n8n ingestion workflow ──► Gemini analysis ──► Supabase Postgres (RLS)
-                                                                        ▲
-                                                       this repository: web frontend
-```
+![Signal technical architecture: a local n8n instance calls the Gemini API and writes feedback and AI analyses to Supabase PostgreSQL; the React frontend reads them and writes only the human reviews.](docs/assets/signal-architecture.png)
 
-<!-- Architecture diagram to add: docs/architecture.png -->
 
 | Layer | Role | In this repository |
 |---|---|---|
@@ -40,7 +43,16 @@ Raw feedback ──► n8n ingestion workflow ──► Gemini analysis ──�
 | Supabase | Database, authentication, access rules | No |
 | Gemini | Feedback analysis | No |
 
-The frontend reads one view and writes only to the human-review table.
+The frontend reads one view and writes only to the human-review table. The feedback is stored before the AI is called, and n8n never writes human decisions.
+
+![Signal ingestion workflow in eight steps, from the webhook to the human decision, with the error paths at each stage.](docs/assets/signal-workflow.png)
+
+<details>
+<summary>Real n8n workflow (local instance, fictitious data)</summary>
+
+![Screenshot of the real n8n ingestion workflow editor, grouped into input, Supabase persistence, Gemini analysis, and response and errors.](docs/assets/signal-n8n-real.jpg)
+
+</details>
 
 ## Technology stack
 
@@ -48,7 +60,10 @@ TanStack Start, React 19, Vite, Tailwind CSS 4, shadcn/ui (Radix), Supabase JS, 
 
 ## Human-in-the-loop
 
-Human validation is the core of the design, not a fallback. The AI output is a proposal. Because urgency agreement with the human reference was low (see below), urgency must not be used to prioritise work without human review.
+Human validation is the core of the design, not a fallback.
+
+![Human-in-the-loop in Signal: the AI suggestion stays read-only, and the reviewer can correct or reject it; the decision is stored separately.](docs/assets/signal-human-in-the-loop.png)
+ The AI output is a proposal. Because urgency agreement with the human reference was low (see below), urgency must not be used to prioritise work without human review.
 
 ## AI evaluation and benchmark
 
@@ -64,7 +79,11 @@ Evaluated on **20 fictitious cases** (17 analysable), with prompt v1 and Gemini 
 | Urgency agreement | 9 / 16 (56.25 %) | ≥ 70 % | Not met |
 | Mean Gemini latency | 2,690 ms (17 calls) | ≤ 3 s | Met |
 
-Overall agreement is 75 % (48 / 64 on 16 analyses). An exploratory comparison with ChatGPT (GPT-6.2, simulated Product Designer role) reports 77.94 % agreement with the human reference and 87.5 % concordance with Gemini; these figures are declared results, not reproducible from this repository. The MVP was closed **with documented reserves**: several targets were not met, and I chose not to tune the prompt on known cases.
+Overall agreement is 75 % (48 / 64 on 16 analyses). An exploratory comparison with ChatGPT (GPT-6.2, simulated Product Designer role) reports 77.94 % agreement with the human reference and 87.5 % concordance with Gemini; these figures are declared results, not reproducible from this repository. Mean end-to-end automated processing (successful runs, excluding waiting) was 2.92 s, against 47.65 s of manual qualification (reference: 810 s for 17 items). The raw ratio is x16.3 and is indicative only: **human review time is not included**, so this is not a net time saving.
+
+![Benchmark summary: agreement per field against the human reference and the thresholds fixed before the evaluation; category, sentiment and urgency targets not met.](docs/assets/signal-benchmark.png)
+
+The MVP was closed **with documented reserves**: several targets were not met, and I chose not to tune the prompt on known cases.
 
 ## Security and limitations
 
@@ -93,11 +112,14 @@ Variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`. Never put a ser
 
 ## Future improvements
 
-- Desktop and mobile screenshots, architecture diagram
 - Deployment (Vercel preset to be validated)
 - Larger benchmark with several annotators
 - Prompt and model comparison on a held-out set
 - Review of dependency advisories
+
+## Visuals
+
+The images in `docs/assets` are original compositions based on real captures of the demonstration build. They are in French and use fictitious data.
 
 ## Rights
 
