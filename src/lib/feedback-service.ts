@@ -1,3 +1,4 @@
+import { FeedbackServiceError } from "./feedback-errors";
 import { supabase } from "./supabase";
 import type {
   FeedbackCategory,
@@ -40,23 +41,7 @@ const OVERVIEW_COLUMNS = [
   "has_newer_analysis",
 ].join(", ");
 
-export class FeedbackServiceError extends Error {
-  readonly code: "permission" | "conflict" | "network" | "validation" | "unknown";
-  readonly refreshedRow?: FeedbackOverviewRow | null;
-
-  constructor(
-    message: string,
-    code: "permission" | "conflict" | "network" | "validation" | "unknown",
-    refreshedRow?: FeedbackOverviewRow | null,
-  ) {
-    super(message);
-    this.name = "FeedbackServiceError";
-    this.code = code;
-    if (refreshedRow !== undefined) {
-      this.refreshedRow = refreshedRow;
-    }
-  }
-}
+export { FeedbackServiceError };
 
 function mapSupabaseError(error: {
   code?: string;

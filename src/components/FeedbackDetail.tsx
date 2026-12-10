@@ -10,6 +10,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
+import { DEMO_MODE } from "@/lib/demo-mode";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -147,7 +148,9 @@ export function FeedbackDetail({ item, onUpdated, onBackMobile }: FeedbackDetail
           },
         });
         onUpdated(updated);
-        toast.success(targetStatus === "validated" ? "Analyse validée." : "Analyse rejetée.");
+        toast.success(targetStatus === "validated" ? "Analyse validée." : "Analyse rejetée.", {
+          description: DEMO_MODE ? "Simulation : rien n'est enregistré." : undefined,
+        });
       } else {
         const patch: ReviewUpdateDraft = {};
 
@@ -190,7 +193,9 @@ export function FeedbackDetail({ item, onUpdated, onBackMobile }: FeedbackDetail
           updatePayload: patch,
         });
         onUpdated(updated);
-        toast.success("Décision mise à jour.");
+        toast.success("Décision mise à jour.", {
+          description: DEMO_MODE ? "Simulation : rien n'est enregistré." : undefined,
+        });
       }
     } catch (err) {
       if (err instanceof FeedbackServiceError) {

@@ -13,6 +13,16 @@ Signal turns raw customer feedback into a structured review queue. An AI model p
 
 **This repository contains the web frontend only.** The n8n automation engine and the Supabase backend (schema, policies, functions) are **not included**.
 
+## Public demonstration mode
+
+A build with `VITE_DEMO_MODE=true` runs the interface **offline**, without account, backend or live AI call:
+
+- 17 fictitious feedback items from the evaluation set, with the 16 Gemini analyses **recorded during that evaluation**. The item whose model call failed (HTTP 503) stays without analysis.
+- Search, filters, and simulated validate / correct / reject decisions, held in memory only. Reloading the page, or "Réinitialiser la démo", restores the initial state.
+- The Supabase client is not part of that build, and no Supabase variable is needed.
+
+The demonstration set (`src/lib/demo/fixtures.ts`) is a curated extract with display fields only. **The raw benchmark files are not included**: the evaluation had 20 test cases, of which 17 were sent to the model; the 3 others (empty input, over-long input, duplicate) are handled before storage and are not shown as feedback.
+
 ## Problem statement
 
 Product teams receive unstructured feedback faster than they can read it. Fully automatic classification is risky when accuracy is uneven, while fully manual triage is slow. Signal explores a middle path: AI drafts, a human decides.
@@ -99,6 +109,16 @@ The MVP was closed **with documented reserves**: several targets were not met, a
 - Orchestration of the AI-assisted build, the automation pipeline and the evaluation protocol, with checks documented in a closure report.
 
 ## Local setup
+
+Demonstration (no backend needed), in PowerShell:
+
+```powershell
+bun install
+$env:VITE_DEMO_MODE="true"
+bun run dev
+```
+
+Private mode:
 
 You need your own Supabase project with a compatible schema. None is provided.
 
