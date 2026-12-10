@@ -7,6 +7,8 @@
 > **Experimental portfolio project. Not a commercial product, not in production.**
 > Signal was built as part of my upskilling in AI Product Building. It is demonstrated on a fictional product ("Slotly") with fictitious data.
 
+**[Live demonstration](https://signal-demo-alpha.vercel.app)**: offline demo mode with fictitious data, recorded analyses and simulated decisions (no account, no live AI call; interface in French).
+
 ## Project overview
 
 Signal turns raw customer feedback into a structured review queue. An AI model proposes an analysis for each feedback item; a product manager validates, corrects or rejects it.
@@ -132,7 +134,6 @@ Variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`. Never put a ser
 
 ## Future improvements
 
-- Deployment (Vercel preset to be validated)
 - Larger benchmark with several annotators
 - Prompt and model comparison on a held-out set
 - Review of dependency advisories
